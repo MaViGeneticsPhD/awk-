@@ -1,0 +1,7 @@
+awk 'NR>1 {wkg+=$7; wkgsq+=$7*$7; wage+=$8; wagesq+=$8*$8; n++}
+END {
+  print "Mean WW_KG =", wkg/n;
+  print "SD WW_KG =", sqrt(wkgsq/n - (wkg/n)^2);
+  print "Mean WW_AGE =", wage/n;
+  print "SD WW_AGE =", sqrt(wagesq/n - (wage/n)^2);
+}' full_cleaned_data_fixed.txt
