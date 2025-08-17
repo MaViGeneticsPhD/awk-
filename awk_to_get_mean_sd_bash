@@ -1,7 +1,14 @@
-awk 'NR>1 {wkg+=$7; wkgsq+=$7*$7; wage+=$8; wagesq+=$8*$8; n++}
+awk 'NR>1 {
+  if($7!="NA"){wkg+=$7; wkgsq+=$7*$7; n_wkg++}
+  if($8!="NA"){wage+=$8; wagesq+=$8*$8; n_wage++}
+}
 END {
-  print "Mean WW_KG =", wkg/n;
-  print "SD WW_KG =", sqrt(wkgsq/n - (wkg/n)^2);
-  print "Mean WW_AGE =", wage/n;
-  print "SD WW_AGE =", sqrt(wagesq/n - (wage/n)^2);
-}' full_cleaned_data_fixed.txt
+  if(n_wkg>0){
+    print "Mean WW_KG =", wkg/n_wkg;
+    print "SD WW_KG =", sqrt(wkgsq/n_wkg - (wkg/n_wkg)^2)
+  }
+  if(n_wage>0){
+    print "Mean WW_AGE =", wage/n_wage;
+    print "SD WW_AGE =", sqrt(wagesq/n_wage - (wage/n_wage)^2)
+  }
+}' full_cleaned_data.txt
